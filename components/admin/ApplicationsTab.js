@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api, copyText, openFile } from "@/lib/api";
+import { api, BASE_PATH, copyText, openFile } from "@/lib/api";
 import { EligibilityBadge } from "@/components/ui";
 
 export default function ApplicationsTab({ opps, branches, years, onFlash }) {
@@ -169,7 +169,7 @@ export default function ApplicationsTab({ opps, branches, years, onFlash }) {
           <div className="action-bar">
             {f.opportunityId && (
               <>
-                <a href={`/api/admin/applications/cv.zip?opportunityId=${f.opportunityId}`} className="btn secondary sm">
+                <a href={`${BASE_PATH}/api/admin/applications/cv.zip?opportunityId=${f.opportunityId}`} className="btn secondary sm">
                   CVs (ZIP)
                 </a>
                 <button
@@ -182,7 +182,7 @@ export default function ApplicationsTab({ opps, branches, years, onFlash }) {
                 </button>
               </>
             )}
-            <a href={`/api/admin/applications/export.csv?${query()}`} className="btn sm">
+            <a href={`${BASE_PATH}/api/admin/applications/export.csv?${query()}`} className="btn sm">
               Export CSV
             </a>
             <button

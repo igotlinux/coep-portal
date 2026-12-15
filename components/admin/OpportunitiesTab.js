@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { api, copyText, openFile } from "@/lib/api";
+import { api, BASE_PATH, copyText, openFile } from "@/lib/api";
 import { Field, stipendText } from "@/components/ui";
 
 const EMPTY_OPP = {
@@ -131,7 +131,7 @@ export default function OpportunitiesTab({ opps, branches, years, backlogPolicie
       cr.years?.length ? cr.years.join(", ") : "All years",
       cr.minCgpa != null ? `CGPA ${cr.minCgpa}+` : null,
     ].filter(Boolean);
-    const url = `${window.location.origin}/opportunities/${o.id}`;
+    const url = `${window.location.origin}${BASE_PATH}/opportunities/${o.id}`;
     return [
       `*New Internship Opportunity — COEP CS Department*`,
       "",

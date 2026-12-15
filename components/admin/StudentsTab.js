@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import { api, openFile } from "@/lib/api";
+import { api, BASE_PATH, openFile } from "@/lib/api";
 
 export default function StudentsTab({ branches, years, onFlash }) {
   const [students, setStudents] = useState([]);
@@ -106,7 +106,7 @@ export default function StudentsTab({ branches, years, onFlash }) {
             <button className="btn secondary sm" onClick={load}>
               Apply filter
             </button>
-            <a href={`/api/admin/students/export.csv?${buildQuery()}`} className="btn sm">
+            <a href={`${BASE_PATH}/api/admin/students/export.csv?${buildQuery()}`} className="btn sm">
               Export CSV
             </a>
           </div>

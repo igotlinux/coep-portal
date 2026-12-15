@@ -1,5 +1,8 @@
+const basePath = (process.env.NEXT_PUBLIC_BASE_PATH || "").trim().replace(/\/+$/, "");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
+  basePath: basePath || undefined,
   poweredByHeader: false,
   experimental: {
     serverComponentsExternalPackages: ["pg", "bcryptjs", "jsonwebtoken", "nodemailer", "archiver"],
